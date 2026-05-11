@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StoryShelf Book Store</title>
+  <link rel="preconnect" href="https://covers.openlibrary.org">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="StoryShelf home">
+        <span class="brand-mark">S</span>
+        <span>
+          <strong>StoryShelf</strong>
+          <small>Story books store</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home" class="nav-link active" data-view-link="home">Home</a>
+        <a href="#shop" class="nav-link" data-view-link="shop">Shop</a>
+        <a href="#deals" class="nav-link" data-view-link="deals">Deals</a>
+        <a href="#orders" class="nav-link" data-view-link="orders">Orders</a>
+      </nav>
+
+      <div class="sidebar-card">
+        <span class="eyebrow">Today only</span>
+        <strong>Free delivery</strong>
+        <p>On orders above Rs. 799.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+        <div class="search-wrap">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search story books, authors, categories">
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="wishlistButton" aria-label="Open wishlist">♡<span id="wishlistCount">0</span></button>
+          <button class="cart-button" id="cartButton">Cart <span id="cartCount">0</span></button>
+          <button class="login-button" id="loginOpenButton">Login</button>
+          <button class="profile-button hidden" id="profileButton"></button>
+        </div>
+      </header>
+
+      <section class="hero-section" id="home">
+        <div class="hero-copy">
+          <span class="eyebrow">Online story book store</span>
+          <h1>StoryShelf</h1>
+          <p>Buy classic tales, fantasy adventures, mystery stories, and children’s favorites with a simple e-commerce flow.</p>
+          <div class="hero-actions">
+            <a href="#shop" class="primary-action">Shop story books</a>
+            <button class="secondary-action" id="dealJumpButton">View deals</button>
+          </div>
+        </div>
+        <div class="hero-cover-grid" aria-label="Featured story book covers">
+          <img src="https://covers.openlibrary.org/b/isbn/9780061120084-L.jpg" alt="To Kill a Mockingbird book cover">
+          <img src="https://covers.openlibrary.org/b/isbn/9780439064873-L.jpg" alt="Harry Potter book cover">
+          <img src="https://covers.openlibrary.org/b/isbn/9780141439600-L.jpg" alt="Pride and Prejudice book cover">
+        </div>
+      </section>
+
+      <section class="stats-strip" aria-label="Store highlights">
+        <div><strong>42+</strong><span>story books</span></div>
+        <div><strong>4.8</strong><span>reader rating</span></div>
+        <div><strong>24h</strong><span>dispatch</span></div>
+        <div><strong>COD</strong><span>available</span></div>
+      </section>
+
+      <section class="toolbar" id="shop">
+        <div>
+          <span class="eyebrow">Catalog</span>
+          <h2>Popular story books</h2>
+        </div>
+        <div class="filters" id="categoryFilters" aria-label="Book categories"></div>
+      </section>
+
+      <section class="product-grid" id="productGrid" aria-live="polite"></section>
+
+      <section class="deals-section" id="deals">
+        <div>
+          <span class="eyebrow">Festival offer</span>
+          <h2>Build a reading box</h2>
+          <p>Add any three books to cart and use code <strong>STORY10</strong> during checkout for 10% off.</p>
+        </div>
+        <button class="primary-action" id="applyDealButton">Apply coupon</button>
+      </section>
+
+      <section class="orders-panel" id="orders">
+        <div>
+          <span class="eyebrow">Your account</span>
+          <h2>Recent orders</h2>
+        </div>
+        <div id="ordersList" class="orders-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="overlay hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal auth-modal">
+      <button class="close-button" data-close="authModal" aria-label="Close login">×</button>
+      <div class="modal-media">
+        <img src="https://covers.openlibrary.org/b/isbn/9780141321097-L.jpg" alt="Alice in Wonderland book cover">
+      </div>
+      <div class="modal-body">
+        <span class="eyebrow">Welcome</span>
+        <h2 id="authTitle">Login to StoryShelf</h2>
+        <div class="auth-tabs">
+          <button class="active" data-auth-tab="login">Login</button>
+          <button data-auth-tab="register">Register</button>
+        </div>
+        <form id="authForm">
+          <label>Name <input type="text" id="nameInput" placeholder="Your name"></label>
+          <label>Email <input type="email" id="emailInput" placeholder="you@example.com" required></label>
+          <label>Password <input type="password" id="passwordInput" placeholder="Minimum 6 characters" required minlength="6"></label>
+          <button class="primary-action" type="submit" id="authSubmit">Login</button>
+          <p class="form-note" id="authNote">Demo login accepts any saved account or creates one from Register.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <aside class="drawer">
+      <div class="drawer-header">
+        <div>
+          <span class="eyebrow">Shopping cart</span>
+          <h2 id="cartTitle">Your books</h2>
+        </div>
+        <button class="close-button" data-close="cartDrawer" aria-label="Close cart">×</button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <form class="checkout-form" id="checkoutForm">
+        <label>Coupon code <input type="text" id="couponInput" placeholder="STORY10"></label>
+        <label>Delivery address <textarea id="addressInput" placeholder="House no, street, city" required></textarea></label>
+        <div class="payment-options">
+          <label><input type="radio" name="payment" value="Cash on Delivery" checked> Cash on Delivery</label>
+          <label><input type="radio" name="payment" value="UPI"> UPI</label>
+          <label><input type="radio" name="payment" value="Card"> Card</label>
+        </div>
+        <div class="cart-summary" id="cartSummary"></div>
+        <button class="primary-action" type="submit">Place order</button>
+      </form>
+    </aside>
+  </div>
+
+  <div class="overlay hidden" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
+    <div class="modal book-modal">
+      <button class="close-button" data-close="bookModal" aria-label="Close book details">×</button>
+      <img id="bookImage" src="" alt="">
+      <div class="modal-body">
+        <span class="eyebrow" id="bookCategory"></span>
+        <h2 id="bookTitle"></h2>
+        <p id="bookAuthor"></p>
+        <p id="bookDescription"></p>
+        <div class="rating-row" id="bookRating"></div>
+        <div class="modal-price-row">
+          <strong id="bookPrice"></strong>
+          <button class="primary-action" id="modalAddButton">Add to cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
